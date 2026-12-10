@@ -1,10 +1,214 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<VBox prefHeight="400.0" prefWidth="640.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<VBox prefHeight="620.0" prefWidth="920.0" stylesheets="@style/publisher.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="PublisherController">
    <children>
-      <AnchorPane maxHeight="-1.0" maxWidth="-1.0" prefHeight="-1.0" prefWidth="-1.0" VBox.vgrow="ALWAYS" />
+      <AnchorPane id="Content" maxHeight="-1.0" maxWidth="-1.0" prefHeight="-1.0" prefWidth="-1.0" VBox.vgrow="ALWAYS">
+         <children>
+            <VBox spacing="12.0" AnchorPane.bottomAnchor="16.0" AnchorPane.leftAnchor="16.0" AnchorPane.rightAnchor="16.0" AnchorPane.topAnchor="14.0">
+               <children>
+                  <HBox alignment="CENTER_LEFT" spacing="12.0">
+                     <children>
+                        <Label fx:id="welcomeLabel" text="Publisher Dashboard" textFill="WHITE">
+                           <font>
+                              <Font name="Garamond" size="28.0" />
+                           </font>
+                        </Label>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button mnemonicParsing="false" onAction="#handleLogout" prefWidth="90.0" text="Logout" />
+                     </children>
+                  </HBox>
+                  <TabPane styleClass="publisher-tabs" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+                     <tabs>
+                        <Tab text="My Published Items">
+                           <content>
+                              <HBox spacing="16.0">
+                                 <padding>
+                                    <Insets top="12.0" />
+                                 </padding>
+                                 <children>
+                                    <VBox spacing="10.0" styleClass="panel-card" HBox.hgrow="ALWAYS">
+                                       <children>
+                                          <Label styleClass="panel-title" text="Published Catalog" />
+                                          <TextField fx:id="itemSearchField" promptText="Filter your published items..." />
+                                          <ListView fx:id="publishedItemsListView" VBox.vgrow="ALWAYS" />
+                                       </children>
+                                    </VBox>
+                                    <VBox prefWidth="350.0" spacing="7.0" styleClass="panel-card">
+                                       <children>
+                                          <Label styleClass="panel-title" text="Edit Selected Item" />
+                                          <Label fx:id="selectedItemLabel" styleClass="info-text" text="Select an item to manage." wrapText="true" />
+                                          <Label styleClass="field-label" text="Title" />
+                                          <TextField fx:id="editTitleField" promptText="Title" />
+                                          <Label styleClass="field-label" text="Authors (comma-separated)" />
+                                          <TextField fx:id="editAuthorsField" promptText="Author 1, Author 2" />
+                                          <Label styleClass="field-label" text="Language" />
+                                          <TextField fx:id="editLanguageField" promptText="Language" />
+                                          <Label styleClass="field-label" text="File URL" />
+                                          <TextField fx:id="editUrlField" promptText="https://..." />
+                                          <HBox spacing="8.0">
+                                             <children>
+                                                <ComboBox fx:id="editGenreCombo" maxWidth="1.7976931348623157E308" HBox.hgrow="ALWAYS" />
+                                                <ComboBox fx:id="editFormatCombo" prefWidth="110.0" />
+                                             </children>
+                                          </HBox>
+                                          <HBox alignment="CENTER_RIGHT">
+                                             <children>
+                                                <Button mnemonicParsing="false" onAction="#handleUpdateMetadata" text="Update Metadata" />
+                                             </children>
+                                          </HBox>
+                                          <Separator />
+                                          <Label styleClass="field-label" text="Available Licenses" />
+                                          <HBox spacing="8.0">
+                                             <children>
+                                                <TextField fx:id="editLicensesField" promptText="License count" HBox.hgrow="ALWAYS" />
+                                                <Button mnemonicParsing="false" onAction="#handleUpdateLicenses" text="Update Licenses" />
+                                             </children>
+                                          </HBox>
+                                          <Region VBox.vgrow="ALWAYS" />
+                                          <HBox alignment="CENTER_RIGHT">
+                                             <children>
+                                                <Button mnemonicParsing="false" onAction="#handleRemoveItem" text="Remove Selected Item" />
+                                             </children>
+                                          </HBox>
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </HBox>
+                           </content>
+                        </Tab>
+                        <Tab text="Publish New Item">
+                           <content>
+                              <HBox spacing="16.0">
+                                 <padding>
+                                    <Insets top="12.0" />
+                                 </padding>
+                                 <children>
+                                    <VBox spacing="7.0" styleClass="panel-card" HBox.hgrow="ALWAYS">
+                                       <children>
+                                          <Label styleClass="panel-title" text="General Information" />
+                                          <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                             <children>
+                                                <Label styleClass="field-label" text="Type:" />
+                                                <ComboBox fx:id="newTypeCombo" prefWidth="130.0" />
+                                                <Label styleClass="field-label" text="Genre:" />
+                                                <ComboBox fx:id="newGenreCombo" maxWidth="1.7976931348623157E308" HBox.hgrow="ALWAYS" />
+                                             </children>
+                                          </HBox>
+                                          <TextField fx:id="newTitleField" promptText="Title" />
+                                          <TextField fx:id="newAuthorsField" promptText="Authors (comma-separated)" />
+                                          <HBox spacing="8.0">
+                                             <children>
+                                                <DatePicker fx:id="newPubDatePicker" maxWidth="1.7976931348623157E308" promptText="Publication Date" HBox.hgrow="ALWAYS" />
+                                                <TextField fx:id="newLanguageField" prefWidth="150.0" promptText="Language (e.g. English)" />
+                                             </children>
+                                          </HBox>
+                                          <TextField fx:id="newUrlField" promptText="File URL (e.g. https://aswlibrary.org/item.pdf)" />
+                                          <HBox spacing="8.0">
+                                             <children>
+                                                <ComboBox fx:id="newFormatCombo" prefWidth="120.0" />
+                                                <TextField fx:id="newSizeField" promptText="File Size MB (e.g. 4.5)" HBox.hgrow="ALWAYS" />
+                                                <TextField fx:id="newLicensesField" prefWidth="120.0" promptText="Licenses (e.g. 5)" />
+                                             </children>
+                                          </HBox>
+                                       </children>
+                                    </VBox>
+                                    <VBox prefWidth="360.0" spacing="8.0" styleClass="panel-card">
+                                       <children>
+                                          <Label styleClass="panel-title" text="Type-Specific Details" />
+                                          <VBox fx:id="bookFieldsBox" spacing="8.0">
+                                             <children>
+                                                <TextField fx:id="bookIsbnField" promptText="ISBN (number, e.g. 978013235)" />
+                                                <TextField fx:id="bookPagesField" promptText="Page Count (e.g. 320)" />
+                                                <TextField fx:id="bookEditionField" promptText="Edition (e.g. 1st)" />
+                                                <TextField fx:id="bookChaptersField" promptText="Chapters (comma-separated)" />
+                                             </children>
+                                          </VBox>
+                                          <VBox fx:id="journalFieldsBox" managed="false" spacing="8.0" visible="false">
+                                             <children>
+                                                <TextField fx:id="journalIssnField" promptText="ISSN (number, e.g. 1045921)" />
+                                                <TextField fx:id="journalVolumeField" promptText="Volume (e.g. 12)" />
+                                                <TextField fx:id="journalIssueField" promptText="Issue Number (e.g. 4)" />
+                                                <TextField fx:id="journalEditorField" promptText="Editor Name" />
+                                                <TextField fx:id="journalFrequencyField" promptText="Frequency (e.g. Monthly)" />
+                                             </children>
+                                          </VBox>
+                                          <VBox fx:id="paperFieldsBox" managed="false" spacing="8.0" visible="false">
+                                             <children>
+                                                <TextField fx:id="paperDoiField" promptText="DOI (number, e.g. 1048550)" />
+                                                <TextField fx:id="paperInstitutionField" promptText="Institution" />
+                                                <TextField fx:id="paperKeywordsField" promptText="Keywords (comma-separated)" />
+                                                <TextArea fx:id="paperAbstractArea" prefRowCount="4" promptText="Paper Abstract..." wrapText="true" />
+                                             </children>
+                                          </VBox>
+                                          <Region VBox.vgrow="ALWAYS" />
+                                          <HBox alignment="CENTER_RIGHT">
+                                             <children>
+                                                <Button mnemonicParsing="false" onAction="#handlePublishItem" prefWidth="140.0" text="Publish Item" />
+                                             </children>
+                                          </HBox>
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </HBox>
+                           </content>
+                        </Tab>
+                        <Tab text="Royalties &amp; Info">
+                           <content>
+                              <VBox spacing="12.0">
+                                 <padding>
+                                    <Insets top="12.0" />
+                                 </padding>
+                                 <children>
+                                    <VBox spacing="8.0" styleClass="panel-card">
+                                       <children>
+                                          <HBox alignment="CENTER_LEFT" spacing="12.0">
+                                             <children>
+                                                <Label styleClass="panel-title" text="Publisher Profile &amp; Royalties" />
+                                                <Region HBox.hgrow="ALWAYS" />
+                                                <Button mnemonicParsing="false" onAction="#handleRecalculateRoyalties" text="Recalculate Royalties" />
+                                             </children>
+                                          </HBox>
+                                          <Label fx:id="publisherInfoLabel" styleClass="info-text" wrapText="true" />
+                                          <Label fx:id="royaltiesSummaryLabel" styleClass="info-text" wrapText="true" />
+                                       </children>
+                                    </VBox>
+                                    <VBox spacing="8.0" styleClass="panel-card" VBox.vgrow="ALWAYS">
+                                       <children>
+                                          <Label styleClass="panel-title" text="Royalties Breakdown" />
+                                          <TextArea fx:id="royaltiesBreakdownArea" editable="false" wrapText="true" VBox.vgrow="ALWAYS" />
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </VBox>
+                           </content>
+                        </Tab>
+                     </tabs>
+                  </TabPane>
+                  <Label fx:id="statusLabel" textFill="WHITE">
+                     <padding>
+                        <Insets left="4.0" />
+                     </padding>
+                  </Label>
+               </children>
+            </VBox>
+         </children>
+      </AnchorPane>
    </children>
 </VBox>

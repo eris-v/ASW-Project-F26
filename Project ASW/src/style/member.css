@@ -1,0 +1,51 @@
+#Content {
+    -fx-background-image: url("lib5.jpg");
+    -fx-background-size: cover;
+    -fx-background-position: center;
+    -fx-background-repeat: no-repeat;
+}
+
+.panel-card {
+    -fx-background-color: rgba(20, 16, 14, 0.80);
+    -fx-background-radius: 10;
+    -fx-border-color: rgba(255, 255, 255, 0.22);
+    -fx-border-radius: 10;
+    -fx-padding: 14;
+}
+
+.panel-title {
+    -fx-text-fill: white;
+    -fx-font-family: "Garamond";
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.field-label {
+    -fx-text-fill: #e8e0d8;
+    -fx-font-size: 13px;
+}
+
+.info-text {
+    -fx-text-fill: #f0e6dc;
+    -fx-font-size: 13px;
+}
+
+.member-tabs .tab-header-background {
+    -fx-background-color: rgba(20, 16, 14, 0.65);
+    -fx-background-radius: 8 8 0 0;
+}
+
+.member-tabs .tab {
+    -fx-background-color: rgba(55, 42, 36, 0.85);
+    -fx-background-radius: 6 6 0 0;
+    -fx-padding: 4 14 4 14;
+}
+
+.member-tabs .tab:selected {
+    -fx-background-color: rgba(110, 68, 52, 0.95);
+}
+
+.member-tabs .tab .tab-label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}

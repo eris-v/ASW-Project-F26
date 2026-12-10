@@ -1,10 +1,202 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<VBox prefHeight="400.0" prefWidth="640.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<VBox prefHeight="600.0" prefWidth="920.0" stylesheets="@style/admin.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="AdminController">
    <children>
-      <AnchorPane maxHeight="-1.0" maxWidth="-1.0" prefHeight="-1.0" prefWidth="-1.0" VBox.vgrow="ALWAYS" />
+      <AnchorPane id="Content" maxHeight="-1.0" maxWidth="-1.0" prefHeight="-1.0" prefWidth="-1.0" VBox.vgrow="ALWAYS">
+         <children>
+            <VBox spacing="12.0" AnchorPane.bottomAnchor="16.0" AnchorPane.leftAnchor="16.0" AnchorPane.rightAnchor="16.0" AnchorPane.topAnchor="14.0">
+               <children>
+                  <HBox alignment="CENTER_LEFT" spacing="12.0">
+                     <children>
+                        <Label fx:id="welcomeLabel" text="Admin Dashboard" textFill="WHITE">
+                           <font>
+                              <Font name="Garamond" size="28.0" />
+                           </font>
+                        </Label>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button mnemonicParsing="false" onAction="#handleLogout" prefWidth="90.0" text="Logout" />
+                     </children>
+                  </HBox>
+                  <TabPane styleClass="admin-tabs" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+                     <tabs>
+                        <Tab text="Users">
+                           <content>
+                              <VBox spacing="10.0" styleClass="panel-card">
+                                 <VBox.margin>
+                                    <Insets top="12.0" />
+                                 </VBox.margin>
+                                 <children>
+                                    <Label styleClass="panel-title" text="Manage Users" />
+                                    <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                       <children>
+                                          <TextField fx:id="userSearchField" promptText="Search by name, username, or email..." HBox.hgrow="ALWAYS" />
+                                          <ComboBox fx:id="userRoleFilterCombo" prefWidth="130.0" />
+                                       </children>
+                                    </HBox>
+                                    <ListView fx:id="usersListView" VBox.vgrow="ALWAYS" />
+                                    <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                       <children>
+                                          <TextField fx:id="suspendIdField" prefWidth="130.0" promptText="User ID..." />
+                                          <Button mnemonicParsing="false" onAction="#handleSuspendUserById" text="Suspend by ID" />
+                                          <Region HBox.hgrow="ALWAYS" />
+                                          <Button mnemonicParsing="false" onAction="#handleActivateUser" text="Activate Selected" />
+                                          <Button mnemonicParsing="false" onAction="#handleSuspendUser" text="Suspend Selected" />
+                                       </children>
+                                    </HBox>
+                                 </children>
+                              </VBox>
+                           </content>
+                        </Tab>
+                        <Tab text="Publishers">
+                           <content>
+                              <HBox spacing="16.0">
+                                 <padding>
+                                    <Insets top="12.0" />
+                                 </padding>
+                                 <children>
+                                    <VBox spacing="10.0" styleClass="panel-card" HBox.hgrow="ALWAYS">
+                                       <children>
+                                          <Label styleClass="panel-title" text="Publishers" />
+                                          <ListView fx:id="publishersListView" VBox.vgrow="ALWAYS" />
+                                          <HBox alignment="CENTER_RIGHT" spacing="8.0">
+                                             <children>
+                                                <Button mnemonicParsing="false" onAction="#handleSuspendPublisher" text="Suspend" />
+                                                <Button mnemonicParsing="false" onAction="#handleApprovePublisher" text="Approve Selected" />
+                                             </children>
+                                          </HBox>
+                                       </children>
+                                    </VBox>
+                                    <VBox prefWidth="320.0" spacing="7.0" styleClass="panel-card">
+                                       <children>
+                                          <Label styleClass="panel-title" text="Add &amp; Approve Publisher" />
+                                          <TextField fx:id="pubNameField" promptText="Full Name" />
+                                          <TextField fx:id="pubEmailField" promptText="Email" />
+                                          <TextField fx:id="pubUsernameField" promptText="Username" />
+                                          <PasswordField fx:id="pubPasswordField" promptText="Password" />
+                                          <TextField fx:id="pubCompanyField" promptText="Company Name" />
+                                          <TextField fx:id="pubLicenseField" promptText="License Number (e.g. LIC-2026-002)" />
+                                          <TextField fx:id="pubRoyaltyField" promptText="Royalty Rate (e.g. 2.5)" />
+                                          <Region VBox.vgrow="ALWAYS" />
+                                          <HBox alignment="CENTER_RIGHT">
+                                             <children>
+                                                <Button mnemonicParsing="false" onAction="#handleAddAndApprovePublisher" text="Add &amp; Approve" />
+                                             </children>
+                                          </HBox>
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </HBox>
+                           </content>
+                        </Tab>
+                        <Tab text="Catalog">
+                           <content>
+                              <VBox spacing="10.0" styleClass="panel-card">
+                                 <VBox.margin>
+                                    <Insets top="12.0" />
+                                 </VBox.margin>
+                                 <children>
+                                    <Label styleClass="panel-title" text="Catalog Management" />
+                                    <TextField fx:id="catalogSearchField" promptText="Search catalog by title, author, or ID..." />
+                                    <ListView fx:id="catalogListView" VBox.vgrow="ALWAYS" />
+                                    <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                       <children>
+                                          <TextField fx:id="removeItemIdField" prefWidth="130.0" promptText="Item ID..." />
+                                          <Button mnemonicParsing="false" onAction="#handleRemoveItemById" text="Remove by ID" />
+                                          <Region HBox.hgrow="ALWAYS" />
+                                          <Button mnemonicParsing="false" onAction="#handleRemoveSelectedItem" text="Remove Selected Item" />
+                                       </children>
+                                    </HBox>
+                                 </children>
+                              </VBox>
+                           </content>
+                        </Tab>
+                        <Tab text="Permissions">
+                           <content>
+                              <HBox spacing="16.0">
+                                 <padding>
+                                    <Insets top="12.0" />
+                                 </padding>
+                                 <children>
+                                    <VBox spacing="10.0" styleClass="panel-card" HBox.hgrow="ALWAYS">
+                                       <children>
+                                          <Label styleClass="panel-title" text="Admins" />
+                                          <ListView fx:id="adminsListView" VBox.vgrow="ALWAYS" />
+                                       </children>
+                                    </VBox>
+                                    <VBox prefWidth="350.0" spacing="8.0" styleClass="panel-card">
+                                       <children>
+                                          <Label styleClass="panel-title" text="Manage Permissions" />
+                                          <Label fx:id="selectedAdminLabel" styleClass="info-text" text="Select an admin to edit permissions." wrapText="true" />
+                                          <Label styleClass="field-label" text="Role:" />
+                                          <ComboBox fx:id="adminRoleCombo" maxWidth="1.7976931348623157E308" />
+                                          <Label styleClass="field-label" text="Department:" />
+                                          <TextField fx:id="adminDeptField" promptText="Department" />
+                                          <Label styleClass="field-label" text="Standard Permissions:" />
+                                          <CheckBox fx:id="permManageUsers" styleClass="field-label" text="MANAGE_USERS" />
+                                          <CheckBox fx:id="permManageCatalog" styleClass="field-label" text="MANAGE_CATALOG" />
+                                          <CheckBox fx:id="permApprovePublishers" styleClass="field-label" text="APPROVE_PUBLISHERS" />
+                                          <CheckBox fx:id="permManagePermissions" styleClass="field-label" text="MANAGE_PERMISSIONS" />
+                                          <CheckBox fx:id="permViewReports" styleClass="field-label" text="VIEW_REPORTS" />
+                                          <Label styleClass="field-label" text="Extra / Custom Permissions (comma-separated):" />
+                                          <TextField fx:id="customPermsField" promptText="e.g. AUDIT_LOGS, EXPORT_DATA" />
+                                          <Region VBox.vgrow="ALWAYS" />
+                                          <HBox alignment="CENTER_RIGHT">
+                                             <children>
+                                                <Button mnemonicParsing="false" onAction="#handleSavePermissions" text="Save Permissions" />
+                                             </children>
+                                          </HBox>
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </HBox>
+                           </content>
+                        </Tab>
+                        <Tab text="System Report">
+                           <content>
+                              <VBox spacing="10.0" styleClass="panel-card">
+                                 <VBox.margin>
+                                    <Insets top="12.0" />
+                                 </VBox.margin>
+                                 <children>
+                                    <HBox alignment="CENTER_LEFT" spacing="12.0">
+                                       <children>
+                                          <Label styleClass="panel-title" text="System Report" />
+                                          <Region HBox.hgrow="ALWAYS" />
+                                          <Button mnemonicParsing="false" onAction="#handleGenerateReport" text="Generate Report" />
+                                       </children>
+                                    </HBox>
+                                    <TextArea fx:id="reportTextArea" editable="false" wrapText="true" VBox.vgrow="ALWAYS" />
+                                 </children>
+                              </VBox>
+                           </content>
+                        </Tab>
+                     </tabs>
+                  </TabPane>
+                  <Label fx:id="statusLabel" textFill="WHITE">
+                     <padding>
+                        <Insets left="4.0" />
+                     </padding>
+                  </Label>
+               </children>
+            </VBox>
+         </children>
+      </AnchorPane>
    </children>
 </VBox>
